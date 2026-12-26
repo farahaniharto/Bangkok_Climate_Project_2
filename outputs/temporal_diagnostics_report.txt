@@ -1,0 +1,100 @@
+GA2 TEMPORAL DEPENDENCE DIAGNOSTICS
+Bangkok Climate Dataset (1960-2014)
+
+1. DAILY SEASONAL MODEL
+
+Call:
+lm(formula = Temp_C ~ Season, data = climate_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.0545 -0.6994 -0.0511  0.7551  5.4072 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         28.77268    0.01346 2137.71   <2e-16 ***
+SeasonNortheast Dry -1.90061    0.02141  -88.77   <2e-16 ***
+SeasonHot            1.37118    0.02697   50.83   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.354 on 20085 degrees of freedom
+Multiple R-squared:  0.4234,	Adjusted R-squared:  0.4233 
+F-statistic:  7373 on 2 and 20085 DF,  p-value: < 2.2e-16
+
+
+Daily Ljung-Box Test: Lag 30
+
+	Box-Ljung test
+
+data:  daily_residuals
+X-squared = 81904, df = 28, p-value < 2.2e-16
+
+
+Daily Ljung-Box Test: Lag 60
+
+	Box-Ljung test
+
+data:  daily_residuals
+X-squared = 94396, df = 58, p-value < 2.2e-16
+
+
+
+2. ANNUAL TEMPERATURE TREND MODEL
+
+Call:
+lm(formula = mean_temp ~ Year, data = annual_data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.62755 -0.24263  0.00973  0.22618  0.80009 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -2.80219    5.88134  -0.476    0.636    
+Year         0.01569    0.00296   5.301 2.28e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.3485 on 53 degrees of freedom
+Multiple R-squared:  0.3465,	Adjusted R-squared:  0.3342 
+F-statistic:  28.1 on 1 and 53 DF,  p-value: 2.279e-06
+
+
+Durbin-Watson Statistic
+[1] 1.479921
+
+Annual Ljung-Box Test: Lag 10
+
+	Box-Ljung test
+
+data:  annual_residuals
+X-squared = 7.5588, df = 9, p-value = 0.5791
+
+
+Annual Ljung-Box Test: Lag 15
+
+	Box-Ljung test
+
+data:  annual_residuals
+X-squared = 10.832, df = 14, p-value = 0.6992
+
+
+
+3. ANNUAL SEASONAL AUTOCORRELATION
+# A tibble: 3 × 3
+  Season        statistic  p_value
+  <fct>             <dbl>    <dbl>
+1 Southwest Wet     13.9  1.78e- 1
+2 Northeast Dry     82.0  2.08e-13
+3 Hot                3.69 9.60e- 1
+
+
+4. DETRENDED SEASONAL AUTOCORRELATION
+         Season       slope Ljung_Box_statistic   p_value
+1 Southwest Wet 0.008487542           14.351885 0.1103470
+2 Northeast Dry 0.028760899            3.837040 0.9218069
+3           Hot 0.011570754            7.167914 0.6196420
+
+
+END OF REPORT
