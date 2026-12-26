@@ -1,33 +1,63 @@
-# Bangkok Climate Intelligence — STS3409 Group Assignment 2
+# Bangkok Climate Intelligence: Seasonal Analysis & Statistical Diagnostics
 
-An interactive Shiny application and reproducible statistical analysis of long-term daily climate data for Bangkok, Thailand.
+An interactive Shiny dashboard and statistical analysis project for investigating seasonal climate patterns, analysing temperature differences, and examining temporal characteristics of daily climate indicators in Bangkok, Thailand.
+
+**Course:** STS3409 – Computational Statistics  
+**Assignment:** Group Assignment 2  
+**Institution:** Universiti Putra Malaysia (UPM)
 
 ## Live dashboard
 
-[Open Bangkok Climate Intelligence](https://farahaniharto.shinyapps.io/bangkokclimateapp2/)
+[Open the Shiny application](https://farahaniharto.shinyapps.io/bangkokclimateapp2/)
 
 ## Project overview
 
-This repository contains the complete standalone project: the Shiny application, reusable R modules, analysis scripts, cleaned dataset, statistical outputs, and generated figures.
+This project analyses daily climate observations in Bangkok, Thailand, focusing on seasonal temperature patterns and statistical relationships among climate indicators.
 
-The dashboard contains three analytical components:
+The dataset contains four climate variables:
 
-1. **Hypothesis Testing and ANOVA** — seasonal and temporal comparisons.
-2. **Generalized Linear Models (GLM)** — model fitting, coefficient summaries, and diagnostics.
-3. **Advanced Outlier Detection** — univariate and multivariate anomaly screening and influence diagnostics.
+- **Temperature** (`Temp_C`)
+- **Precipitation** (`Rain_mm_day`)
+- **Wind speed** (`Wind_ms`)
+- **Specific humidity** (`Humidity_g_kg`)
 
-## Dataset
+The dataset consists of 20,088 daily records covering 1 January 1960 to 30 December 2014.
 
-Daily Bangkok climate data from 1 January 1960 to 30 December 2014, comprising 20,088 observations. Variables include daily mean temperature (`Temp_C`), daily rainfall (`Rain_mm_day`), wind speed (`Wind_ms`), and specific humidity (`Humidity_g_kg`).
+The seasonal categories are:
 
-The data were obtained through NASA Giovanni using the GLDAS V2.0 product. These are model-derived estimates, not direct ground-station observations. The cleaned dataset is stored in `data/climate_cleaned.csv`.
+- **Hot:** March–April
+- **Southwest Wet:** May–October
+- **Northeast Dry:** November–February
+
+The analysis applies statistical methods to investigate seasonal differences, model climate-related relationships, identify unusual observations, and examine temporal patterns in the data.
+
+## Data source
+
+Climate data were obtained through **NASA Giovanni**, using the **Global Land Data Assimilation System (GLDAS) Version 2.0**. These are model-derived estimates rather than direct ground-station measurements.
+
+- Study area: Bangkok, Thailand
+- Temporal coverage: 1960–2014
+- Daily records: 20,088
+
+References: [NASA Giovanni](https://giovanni.gsfc.nasa.gov/giovanni/) · [NASA GES DISC](https://disc.gsfc.nasa.gov/)
+
+## Statistical analysis and dashboard features
+
+The project includes the following statistical analyses:
+
+1. **Analysis of Variance (ANOVA)** – examines differences in temperature across seasonal categories.
+2. **Generalized Linear Models (GLM)** – investigates relationships between climate variables using an appropriate modelling framework.
+3. **Outlier Analysis** – identifies and examines unusual observations in the climate dataset.
+4. **Temporal Diagnostics** – investigates temporal patterns, autocorrelation, residual behaviour, and seasonal characteristics.
+
+The Shiny application provides an interactive interface for exploring the analysis results and their corresponding visualisations.
 
 ## Repository structure
 
 ```text
 Bangkok_Climate_Project_2/
-├── README.md
 ├── app.R
+├── README.md
 ├── data/
 │   └── climate_cleaned.csv
 ├── R/
@@ -38,36 +68,48 @@ Bangkok_Climate_Project_2/
 │   ├── run_anova_analysis.R
 │   └── run_temporal_diagnostics.R
 ├── outputs/
+│   ├── Statistical analysis results
+│   ├── Diagnostic reports
+│   └── Saved analysis objects
 └── plots/
+    └── Statistical and diagnostic visualisations
 ```
 
-## Run the Shiny application
+The main Shiny application is `app.R`, located in the repository root. Supporting statistical modules and analysis scripts are stored in `R/`, while the cleaned dataset is located in `data/`. Generated analysis results and visualisations are organised in `outputs/` and `plots/`, respectively.
 
-Open this repository as the working directory in RStudio, then run:
+## Run the dashboard locally
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/farahaniharto/Bangkok_Climate_Project_2.git
+```
+
+2. Open the project directory in RStudio.
+
+3. Install the required packages if they are not already installed.
+
+4. Run the application from the project root:
 
 ```r
 shiny::runApp()
 ```
 
-The application expects `data/` and `R/` to remain in the repository root alongside `app.R`.
+Ensure that the `data/`, `R/`, `outputs/`, and `plots/` directories remain in their respective repository locations.
 
-## Reproduce the statistical analyses
+## Reproducibility notes
 
-From the repository root, run either script in R:
+- The cleaned dataset is provided in `data/climate_cleaned.csv`.
+- Data preparation and statistical analysis scripts are available in `R/`.
+- Generated statistical results and reports are stored in `outputs/`.
+- Diagnostic plots and visualisations are stored in `plots/`.
+- Daily climate observations may exhibit seasonality and temporal dependence. These characteristics should be considered when interpreting statistical results and model diagnostics.
 
-```r
-source("R/run_anova_analysis.R")
-source("R/run_temporal_diagnostics.R")
-```
+## Project links
 
-The scripts save generated tables and reports in `outputs/`, and figures in `plots/`.
+- [Live Shiny dashboard](https://farahaniharto.shinyapps.io/bangkokclimateapp2/)
+- [GitHub repository](https://github.com/farahaniharto/Bangkok_Climate_Project_2)
 
-## Outputs and interpretation
+## Acknowledgements
 
-The `outputs/` directory contains exported descriptive summaries, ANOVA results, and temporal diagnostic reports. The `plots/` directory contains seasonal, decade, trend, and autocorrelation visualisations. Existing outputs are retained as project artefacts; rerunning the analysis scripts may regenerate them.
-
-Statistical outlier flags identify observations for investigation and do not automatically indicate data errors. Daily climate observations may exhibit temporal dependence and unequal variances, which should be considered when interpreting inferential results.
-
-## Reproducibility
-
-Install the R packages required by the app and analysis scripts before running them. A project dependency lockfile (`renv.lock`) will be added after the final package environment is confirmed.
+Climate data were accessed through NASA Giovanni and NASA GES DISC. This project was completed as part of STS3409 – Computational Statistics at Universiti Putra Malaysia.
