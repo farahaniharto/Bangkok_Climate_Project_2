@@ -132,7 +132,7 @@ load_ga2_data <- function(path = NULL) {
     
     mutate(
       
-      Date = as.Date(Date),
+      Date = lubridate::mdy(Date),
       
       Year = lubridate::year(Date),
       

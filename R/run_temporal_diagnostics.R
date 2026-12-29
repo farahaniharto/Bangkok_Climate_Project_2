@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 # 1. LOAD AND PREPARE DATA
 # ------------------------------------------------------------
 
-source("GA2/R/data_preparation.R")
+source("R/data_preparation.R")
 
 climate_data <- load_ga2_data() %>%
   arrange(Date)
@@ -22,13 +22,13 @@ cat("Daily observations:", nrow(climate_data), "\n")
 # ------------------------------------------------------------
 
 dir.create(
-  "GA2/outputs",
+  "/outputs",
   recursive = TRUE,
   showWarnings = FALSE
 )
 
 dir.create(
-  "GA2/plots",
+  "/plots",
   recursive = TRUE,
   showWarnings = FALSE
 )
@@ -66,7 +66,7 @@ daily_ljung_60 <- Box.test(
 # ------------------------------------------------------------
 
 png(
-  "GA2/plots/daily_residual_acf.png",
+  "plots/daily_residual_acf.png",
   width = 1200,
   height = 800,
   res = 120
@@ -130,7 +130,7 @@ annual_ljung_15 <- Box.test(
 # ------------------------------------------------------------
 
 png(
-  "GA2/plots/annual_residual_acf.png",
+  "plots/annual_residual_acf.png",
   width = 1200,
   height = 800,
   res = 120
@@ -189,7 +189,7 @@ p_residual_time <- ggplot(
   theme_minimal()
 
 ggsave(
-  "GA2/plots/annual_residuals_vs_fitted.png",
+  "plots/annual_residuals_vs_fitted.png",
   p_residual_fitted,
   width = 9,
   height = 6,
@@ -197,7 +197,7 @@ ggsave(
 )
 
 ggsave(
-  "GA2/plots/annual_residuals_over_time.png",
+  "plots/annual_residuals_over_time.png",
   p_residual_time,
   width = 9,
   height = 6,
@@ -309,7 +309,7 @@ for (season_data in seasonal_models) {
   residual_values <- residuals(model)
   
   filename <- paste0(
-    "GA2/plots/detrended_acf_",
+    "plots/detrended_acf_",
     gsub(" ", "_", season_name),
     ".png"
   )
@@ -340,13 +340,13 @@ for (season_data in seasonal_models) {
 
 write.csv(
   seasonal_raw_tests,
-  "GA2/outputs/annual_seasonal_raw_acf_tests.csv",
+  "outputs/annual_seasonal_raw_acf_tests.csv",
   row.names = FALSE
 )
 
 write.csv(
   seasonal_trend_tests,
-  "GA2/outputs/detrended_seasonal_diagnostics.csv",
+  "outputs/detrended_seasonal_diagnostics.csv",
   row.names = FALSE
 )
 
@@ -411,7 +411,7 @@ diagnostic_results <- list(
 
 saveRDS(
   diagnostic_results,
-  "GA2/outputs/temporal_diagnostics_results.rds"
+  "outputs/temporal_diagnostics_results.rds"
 )
 
 
@@ -456,7 +456,7 @@ diagnostic_report <- capture.output({
 
 writeLines(
   diagnostic_report,
-  "GA2/outputs/temporal_diagnostics_report.txt"
+  "outputs/temporal_diagnostics_report.txt"
 )
 
 
@@ -468,5 +468,5 @@ cat("\n============================================\n")
 cat("TEMPORAL DIAGNOSTICS COMPLETED SUCCESSFULLY\n")
 cat("============================================\n")
 
-cat("Reports and tables saved in GA2/outputs/.\n")
-cat("Diagnostic plots saved in GA2/plots/.\n")
+cat("Reports and tables saved in outputs/.\n")
+cat("Diagnostic plots saved in plots/.\n")

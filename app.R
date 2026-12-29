@@ -114,6 +114,7 @@ ggplot2::theme_set(
 # 3. FIND PROJECT ROOT
 # ------------------------------------------------------------
 
+
 find_ga2_project_root <- function(start = getwd()) {
   
   current <- normalizePath(
@@ -124,21 +125,18 @@ find_ga2_project_root <- function(start = getwd()) {
   
   for (i in 0:8) {
     
-    data_file <- file.path(
-      current,
-      "data",
-      "climate_cleaned.csv"
+    required_files <- c(
+      "app.R",
+      "data/climate_cleaned.csv",
+      "R/data_preparation.R"
     )
     
-    # Support layouts
-    module_candidates <- file.path(current, "R")
+    all_files_exist <- all(
+      file.exists(file.path(current, required_files))
+    )
     
-    valid_module_dir <- module_candidates[
-      file.exists(file.path(module_candidates, "data_preparation.R"))
-    ]
-    
-    if (file.exists(data_file) && length(valid_module_dir) > 0) {
-      attr(current, "module_dir") <- valid_module_dir[1]
+    if (all_files_exist) {
+      attr(current, "module_dir") <- file.path(current, "R")
       return(current)
     }
     
@@ -152,18 +150,15 @@ find_ga2_project_root <- function(start = getwd()) {
   }
   
   stop(
-    "Cannot locate the project files. Expected ",
-    "'data/climate_cleaned.csv' and ",
-    "'R/data_preparation.R'. ",
-    "Current working directory: ",
+    "Cannot find Bangkok_Climate_Project_2 files. ",
+    "Expected app.R, data/climate_cleaned.csv and ",
+    "R/data_preparation.R. Current directory: ",
     getwd()
   )
 }
 
-
 project_root <- find_ga2_project_root()
 module_dir <- attr(project_root, "module_dir")
-
 
 # ------------------------------------------------------------
 # 4. SOURCE MODULE FILES

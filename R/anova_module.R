@@ -108,7 +108,8 @@ run_season_rm_anova <- function(annual_data) {
     type = 3,
     anova_table = list(
       correction = "GG",
-      es = "pes"
+      es = "pes",
+    na.rm = TRUE
     )
   )
 }
